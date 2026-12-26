@@ -1,0 +1,116 @@
+/* Dark theme base */
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1.5;
+  padding: 20px;
+
+  /* Centering the content column */
+  max-width: 850px;       /* Restricts layout width on wide screens */
+  margin: 0 auto;         /* Auto left/right margins push it to the screen center */
+}
+
+/* Green monospace headers */
+h1, h2 {
+  color: #ff00c8;
+  font-weight: normal;
+  border-bottom: 1px solid #333;
+  padding-bottom: 5px;
+}
+
+.ascii-title {
+  color: #ff00c8;                            /* Neon green accent */
+  font-family: 'Courier New', monospace;     /* Required for monospaced character widths */
+  font-size: 10px;                           /* Scales the overall width of the ASCII art */
+  line-height: 1.0;                          /* Tightens vertical character spacing */
+  white-space: pre;                          /* Retains raw spaces and newlines */
+  overflow-x: auto;                          /* Adds horizontal scroll on mobile if screen is small */
+  margin: 0 0 15px 0;
+}
+
+/* Reduces font size slightly on mobile screens so it fits naturally */
+@media (max-width: 600px) {
+  .ascii-title {
+    font-size: 6px;
+  }
+}
+
+/* style.css */
+.title-gif {
+  height: 100px;               /* Matches headline font scale */
+  width: auto;
+  vertical-align: middle;     /* Aligns GIF with text baseline */
+  margin-right: 10px;
+  image-rendering: pixelated; /* Preserves sharp, low-res edges */
+  border: 1px solid #000000;  /* Optional stark neon border */
+}
+
+/* Sharp menu bar */
+nav {
+  margin: 20px 0;
+  padding: 10px 0;
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+nav a {
+  color: #ff00c8;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+/* Inverted high-contrast hover state */
+nav a:hover {
+  background-color: #ff00c8;
+  color: #000000;
+}
+
+/* Section outline boxes */
+section {
+  margin-bottom: 30px;
+  padding: 15px;
+  border: 1px solid #333333;
+}
+
+.figure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.figure-pair figure {
+  margin: 0;
+}
+
+.figure-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .figure-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card h2 a {
+  color: #ff00c8;
+  text-decoration: none;
+}
+
+/* Inverted high-contrast hover state */
+.project-card h2 a:hover {
+  background-color: #ff00c8;
+  color: #000000;
+}
+
+figcaption {
+  color: #b3b3b3;
+}
+
+.cv-link {
+  color: #ff00c8;
+}

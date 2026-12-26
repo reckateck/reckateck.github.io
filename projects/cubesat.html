@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CubeSat ADCS &amp; Star Tracker | Beck Christiansen</title>
+  <meta
+    name="description"
+    content="A reusable attitude control simulation and low-cost star tracker prototype for Utah Tech's 3U CubeSat program."
+  >
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="../index.html">[ABOUT]</a>
+    <a href="../projects.html">[PROJECTS]</a>
+    <a href="../publications.html">[PUBLICATIONS]</a>
+  </nav>
+
+  <main>
+    <article class="project-writeup">
+      <header>
+        <h1>CubeSat ADCS &amp; Star Tracker</h1>
+        <p>
+          As part of a three-person team, I helped develop a reusable
+          attitude determination and control system (ADCS) simulation
+          and a low-cost star tracker for Utah Tech's 3U CubeSat program.
+        </p>
+      </header>
+
+      <figure>
+        <img
+          src="../images/ut_sat.png"
+          alt="Star tracker repeatability across four headings, solve success by exposure and ISO, and pointing scatter at 60 degrees"
+          style="max-width: 100%; height: auto;"
+          loading="lazy"
+        >
+        <figcaption>
+          Utah Tech University's 3U cubesat prototype.
+        </figcaption>
+      </figure>
+
+      <section>
+        <h2>Engineering Goal</h2>
+        <p>
+          Utah Tech wanted a student-led CubeSat program that could fly
+          different experiments without redesigning the spacecraft for
+          every mission. Our team laid the groundwork for a modular ADCS
+          that future students could reconfigure for new payloads and
+          pointing requirements.
+        </p>
+      </section>
+
+      <figure>
+        <img
+          src="../images/IMG_4755.png"
+          alt="Star tracker"
+          style="max-width: 100%; height: auto;"
+          loading="lazy"
+        >
+        <figcaption>
+          Star Tracker prototype built from a raspberry pi 4B.
+        </figcaption>
+
+      <section>
+        <h2>My Contribution</h2>
+        <p>
+          I worked on the spacecraft dynamics and sensor models in MATLAB.
+          The dynamics model propagated orbital motion, quaternion attitude,
+          body rates, and reaction-wheel speeds. The sensor models turned
+          those states into simulated measurements and represented bias,
+          noise, different update rates, and missed star tracker frames.
+        </p>
+        <p>
+          I also helped develop the Raspberry Pi star tracker. I worked
+          on the Python pipeline that detected stars in camera images,
+          matched them against a catalog, and converted the estimated
+          orientation into an attitude quaternion.
+        </p>
+      </section>
+
+      <figure>
+  <video
+  autoplay
+  muted
+  loop
+  playsinline
+  style="width: 100%; height: auto;"
+>
+    <source src="../images/ADCS_animation_export.mp4" type="video/mp4">
+    Your browser does not support embedded video.
+    <a href="../images/ADCS_animation_export.mp4">Download the MP4</a>.
+  </video>
+  <figcaption>
+    Attitude determination and control system pointing simulation.
+  </figcaption>
+</figure>
+
+      <section>
+        <h2>Results</h2>
+        <p>
+          We handed off a preliminary closed-loop MATLAB simulation for
+          future student teams and built a star tracker prototype for
+          about $100. In repeated measurements at the 60&deg; test heading,
+          the tracker showed standard deviations of 0.120&deg; in right
+          ascension, 0.018&deg; in declination, and 0.122&deg; in roll.
+          We also measured how often the tracker solved for attitude
+          across different camera exposure and ISO settings.
+        </p>
+      </section>
+
+      <figure>
+        <img
+          src="../images/performance_dashboard.png"
+          alt="Star tracker repeatability across four headings, solve success by exposure and ISO, and pointing scatter at 60 degrees"
+          style="max-width: 100%; height: auto;"
+          loading="lazy"
+        >
+        <figcaption>
+          Star tracker test results showing measurement repeatability,
+          attitude-solve success across camera settings, and pointing
+          scatter at the 60&deg; test heading.
+        </figcaption>
+      </figure>
+    </article>
+  </main>
+</body>
+</html>

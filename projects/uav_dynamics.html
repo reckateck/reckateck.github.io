@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Project Name] | Beck Christiansen</title>
+  <meta name="description" content="[One-sentence project summary]">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="../index.html">[ABOUT]</a>
+    <a href="../projects.html">[PROJECTS]</a>
+    <a href="../publications.html">[PUBLICATIONS]</a>
+  </nav>
+<main>
+<article class="project-writeup">
+  <header>
+    <h1>Wind-Tunnel UAV Modeling</h1>
+    <p>
+      I used published NASA wind-tunnel data to identify aerodynamic
+      derivatives and build a six-degree-of-freedom flight dynamics model
+      for multirotors in forward flight.
+    </p>
+  </header>
+
+  <section>
+    <h2>Engineering Goal</h2>
+    <p>
+      I wanted to adapt a technique used in fixed-wing flight dynamics
+      to multirotors. Stability and control derivatives describe how
+      aerodynamic forces and moments change as flight conditions change.
+      The goal was to turn those derivatives into a repeatable workflow
+      for preliminary multirotor UAV control design.
+    </p>
+  </section>
+
+
+      <img src="../images/fm.png" alt="Fitted aerodynamic forces and moments" style="max-width: 100%; height: auto;">    
+      <figcaption>
+        Measured-versus-modeled force and moment comparison.
+      </figcaption>
+
+  <section>
+    <h2>My Contribution</h2>
+    <p>
+      I sourced and cleaned NASA Ames wind-tunnel data, transformed the
+      measurements into standard flight dynamics coordinates, and
+      filtered the data around the forward-flight trim condition.
+      I used multiple linear regression to estimate how the force and
+      moment coefficients varied with angle of attack, sideslip, and
+      airspeed.
+    </p>
+    <p>
+      I integrated the fitted aerodynamic model into a nonlinear 6-DOF
+      MATLAB simulation and checked the trim condition by propagating
+      the model open loop. I then linearized the dynamics about trim,
+      calculated the eigenvalues and eigenvectors, and used the
+      eigenvectors to initialize simulations that excited individual
+      flight modes. I also wrote the conference manuscript.
+    </p>
+  </section>
+
+  <div class="figure-pair">
+  <figure>
+    <img
+      src="../images/dax8_poles_lat.png"
+      alt="DAx8 multirotor mounted on a wind-tunnel test stand"
+    >
+    <figcaption>DAx8 lateral poles.</figcaption>
+  </figure>
+
+  <figure>
+    <img
+      src="../images/dax8_poles_lon.png"
+      alt="Plots comparing modeled and measured forces and moments for the DAx8"
+    >
+    <figcaption>DAx8 longitudinal poles.</figcaption>
+  </figure>
+</div>
+
+  <section>
+    <h2>Results</h2>
+    <p>
+      I applied the workflow to two aircraft, the Drone America DAx8
+      and the SUI Endurance. The paper reports the aerodynamic
+      derivatives, state-space matrices A and B, eigenvalues, and
+      eigenvectors for both vehicles. For the DAx8, the fitted forces
+      and moments closely tracked the wind-tunnel measurements near
+      trim. The modal analysis showed distinct longitudinal and
+      lateral responses in forward flight.
+    </p>
+    <p>
+      The paper, <cite>Aerodynamic Modeling of a UAV in Forward Flight
+      for Control Design and Simulation</cite>, was accepted for
+      AIAA SciTech 2027.
+    </p>
+  </section>
+
+  <figure>
+  <video
+  autoplay
+  muted
+  loop
+  playsinline
+  style="width: 100%; height: auto;"
+>
+    <source src="../images/multirotor_mode_6.mp4" type="video/mp4">
+    Your browser does not support embedded video.
+    <a href="../images/multirotor_mode_6.mp4">Download the MP4</a>.
+  </video>
+  <figcaption>
+    Simulated UAV response to a perturbation from forward-flight trim.
+  </figcaption>
+</figure>
+
+</article>
+</main>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimal Sensor Placement | Beck Christiansen</title>
+  <meta
+    name="description"
+    content="A simulation-based comparison of sensor placement methods for reconstructing a temperature field from sparse measurements."
+  >
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="../index.html">[ABOUT]</a>
+    <a href="../projects.html">[PROJECTS]</a>
+    <a href="../publications.html">[PUBLICATIONS]</a>
+  </nav>
+
+  <main>
+    <article class="project-writeup">
+      <header>
+        <h1>Optimal Sensor Placement</h1>
+        <p>
+          At NYU's IGNYTE Lab, I compared two ways to place sensors
+          so that a small number of readings could reconstruct a
+          full temperature field.
+        </p>
+      </header>
+
+      <section>
+        <h2>Engineering Goal</h2>
+        <p>
+          How do you decide where to put air quality sensors when
+          you have few field measurements to guide the design?
+          I tested a workflow for using simulation data to compare
+          candidate layouts before deployment. I used a vertical
+          slice through a simulated flame plume as a first test case
+          for a workflow intended for urban air quality networks.
+        </p>
+      </section>
+
+      <figure>
+        <img
+          src="../images/pod_mode.png"
+          alt="POD modes"
+          style="max-width: 100%; height: auto;"
+          loading="lazy"
+        >
+        <figcaption>
+          First nine spatial POD modes of the mean-centered training temperature fields.
+        </figcaption>
+      </figure>
+
+      <section>
+        <h2>My Contribution</h2>
+        <p>
+          I cleaned and reshaped temperature snapshots from the NIST
+          Fire Dynamics Simulator and held out the final 198 snapshots
+          for testing. I used proper orthogonal decomposition (POD)
+          to build a reduced-order model from the training data.
+          The 70 retained modes captured about 95% of the temperature
+          fluctuation energy in the training set.
+        </p>
+        <p>
+          I implemented greedy QR selection and Ward hierarchical
+          clustering in Python. Greedy QR added locations one at a
+          time based on the information they provided about the
+          retained modes. Ward grouped locations with similar
+          temperature fluctuations and picked one representative
+          per group. I used the same linear Bayesian estimator for
+          both layouts to compare their reconstruction error.
+        </p>
+      </section>
+
+      <figure>
+        <img
+          src="../images/qr_sensors.png"
+          alt="Greedy QR sensor placement"
+          style="max-width: 100%; height: auto;"
+          loading="lazy"
+        >
+        <figcaption>
+            Greedy QR layouts for two and three sensors over the simulated temperature field.
+        </figcaption>
+      </figure>
+
+      <section>
+        <h2>Results</h2>
+        <p>
+          The two methods performed similarly up to about 30 sensors.
+          At larger budgets under weak regularization, Ward's error
+          eventually exceeded the zero-sensor baseline, while greedy
+          QR stayed below it. With a measurement noise standard
+          deviation of 10 &deg;C, both methods reached about
+          5&ndash;5.5 &deg;C mean absolute error at 70 sensors,
+          compared with about 9 &deg;C for the baseline.
+        </p>
+        <p>
+          Ward's error also rose with clean simulated readings under
+          weak regularization. That result showed why the sensor
+          layout and the estimator settings need to be evaluated
+          together. The next step is to test whether a fixed layout
+          can recover vertical concentration profiles across
+          different wind and emission scenarios in a 3D urban simulation.
+        </p>
+      </section>
+
+      <figure>
+        <img
+          src="../images/sensor_error.png"
+          alt="Held-out temperature reconstruction error versus sensor count for greedy QR and Ward clustering at four noise levels"
+          style="max-width: 100%; height: auto;"
+          loading="lazy"
+        >
+        <figcaption>
+          Reconstruction error on held-out temperature snapshots.
+          The dashed line shows the error from using the training
+          mean temperature field with zero sensors.
+        </figcaption>
+      </figure>
+    </article>
+  </main>
+</body>
+</html>
